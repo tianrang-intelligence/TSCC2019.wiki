@@ -32,7 +32,7 @@ As for the rest of the vehicles which have not reached the destination when the 
 
 Then for one test scenario, the metric **Travel Time** is calculated as the average travel time of all vehicles:
 
-<div align="center"><img width="150" height="30" src="https://uploader.shimo.im/f/C6ACttroHmMaYLgb.png!thumbnail"/></div>
+<div align="center"><img width="160" height="50" src="https://uploader.shimo.im/f/C6ACttroHmMaYLgb.png!thumbnail"/></div>
 
 where n is the number of vehicles.
 
