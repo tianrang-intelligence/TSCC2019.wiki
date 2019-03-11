@@ -26,15 +26,14 @@ For those vehicles which complete the trip from the starting road to the ending 
 
 <div align="center"><img width="150" height="30" src="https://uploader.shimo.im/f/WvuJ2Yv3s7QoKWhZ.png!thumbnail"/></div>
 
-![图片](https://uploader.shimo.im/f/WvuJ2Yv3s7QoKWhZ.png!thumbnail)
-
 As for the rest of the vehicles which have not reached the destination when the system time is over at timestamp T_max, their travel time is calculated as:
 
-![图片](https://uploader.shimo.im/f/sWsGoqQCPoQVvanH.png!thumbnail)
+<div align="center"><img width="150" height="30" src="https://uploader.shimo.im/f/sWsGoqQCPoQVvanH.png!thumbnail"/></div>
 
 Then for one test scenario, the metric **Travel Time** is calculated as the average travel time of all vehicles:
 
-![图片](https://uploader.shimo.im/f/C6ACttroHmMaYLgb.png!thumbnail)
+<div align="center"><img width="150" height="30" src="https://uploader.shimo.im/f/C6ACttroHmMaYLgb.png!thumbnail"/></div>
+
 where n is the number of vehicles.
 
 Obviously, the objective of this problem is to seek a better signal timing plan to minimize the average travel time T.
