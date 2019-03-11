@@ -1,52 +1,52 @@
-## 0. Motivation
-
 Traffic congestion is one of the most severe urban issues nowadays, which has resulted in tremendous economic cost and waste of people's time. Congestion is caused by many factors, such as overloaded number of vehicles and bad design of road structures. Some factors may require more sophisticated policy or long-term planning. But one direct factor that could be potentially improved by today's big data and advanced learning technology is traffic signal control. Therefore, a competition is hosted to encourage people to design novel and effective algorithms to allocate time resource for traffic lights reasonably and to mitigate traffic congestion.
 
 ## 1. Problem Definition
 
 As shown in figure below, this competition will take a traffic scenario as input for a traffic simulator. The participants are required to provide the traffic signal plan for that traffic scenario. The final result is the travel time of vehicles based on the traffic signal plans. 
 
-<div align="center"><img width="200" height="200" src="https://uploader.shimo.im/f/p7gCtFOTrA4hlzFw.png!thumbnail"/></div>
-<div align="center"><img width="230" height="230" src="https://uploader.shimo.im/f/bLIYcyRG7eEkbOtC.png!thumbnail"/></div>
+<div align="center"><img width="200" height="200" src="https://uploader.shimo.im/f/ILv7ciL1jaQX33B8.png!thumbnail"/></div>
 
-Input 
+### 1.1 Input of traffic signal controller 
 
-Road network: This file describes the geometrical structure of the road network (roads, lanes, intersections), and their connection relationship. The potential signal phase is also defined in this file.
+Traffic signal control takes traffic situation as input. This input comes from the simulator, which requires road network and traffic flow as its input.
 
-Traffic data: For each vehicle, we have a starting time ts, and a traveling path consisting of each road segments that this vehicle will pass through. In our problem setting, the vehicle always starts from an starting road segment and it ends after entering the last road segment (after this, this vehicle will be running freely out of the system). 
+Road network describes the geometrical structure of the road network (roads, lanes, intersections). The candidate phases for each intersecction are also included in road roadnetwork file. 
 
-Output
+Traffic flow data describes the planned route of a vehicle. For each vehicle, we have a starting time ts, and a traveling route consisting of each road segment that this vehicle will pass through. 
 
-Traffic Signal Controller: For each intersection, a signal timing plan file which specifies the phase for each second should be generated. Particularly, a mandatory 5-second yellow phase (represented by 0) is applied if and only if when the phase is going to change, e.g., from 1 to 2. (One integer stands for a phase and details are displayed in Section 3.3.) This file will mediate the moving of the traffic flow in the simulator.
+### 1.2 Output
 
-Evaluation:  The evaluation metric is average travel time. 
+Traffic signal controller generates traffic signal plan and the simulator takes that as input to run the traffic for next second. For one intersection, the output of the signal plan is a number per second. This number indicates which phase this intersection will use for this second. In particular, a mandatory 5-second yellow phase (represented as 0) is applied if and only if when the phase is going to change, e.g., from 1 to 2. 
 
-For those vehicles which complete the trip from the starting road to the ending road, we define the timestamp it reaches the destination (enter the last road segment) as t_e. Then the travel time is defined as the time difference between its starting time t_s and ending time t_e and it is calculated by
+### 1.3 Evaluation
+
+ The evaluation metric is average travel time. 
+
+For those vehicles which complete the trip from the starting road to the ending road, we define the timestamp it reaches the destination (enter the last road segment) as t_e. Then the travel time is defined as the time difference between its starting time t_s and ending time t_e and it is calculated by:
 
 ![图片](https://uploader.shimo.im/f/WvuJ2Yv3s7QoKWhZ.png!thumbnail)
 
-As for the rest of the vehicles which have not reached the region until the simulation ends, their ravel time is calculated as follows where T is the given running time of the simulator
+As for the rest of the vehicles which have not reached the destination when the system time is over at timestamp T_max, their travel time is calculated as:
+![图片](https://uploader.shimo.im/f/sWsGoqQCPoQVvanH.png!thumbnail)
 
-![图片](https://uploader.shimo.im/f/zedGePtBRNUzj8GS.png!thumbnail)
+Then for one test scenario, the metric **Travel Time** is calculated as the average travel time of all vehicles:
+![图片](https://uploader.shimo.im/f/C6ACttroHmMaYLgb.png!thumbnail)
+where n is the number of vehicles.
 
-Note that, t_s is the planed starting time of one vehicle (according to the traffic data). This means that, if the entering road segment is congested, the time for one vehicle to actually enter the system might be later than t_s.
+Obviously, the objective of this problem is to seek a better signal timing plan to minimize the average travel time T.
 
-Then for one test scenario, the metric **Travel Time** (TT) is calculated as the average travel time of **n** vehicles
-
-![图片](https://uploader.shimo.im/f/hdR4dT5JhfsmiWvN.png!thumbnail)
-
-Obviously, the objective of this problem is to seek a better signal timing plan to minimize the Travel Time (TT).
 ## 2. Getting Started
 
-In this section, we describe how to set up the environment with the simulator and how to run the simulator with the given traffic signal plan.  
-### 2.0 Sample code download
+In this section, we describe how to set up the environment with the simulator and how to run the simulator with the given traffic signal plan. 
+### 2.1 Sample code download
 Download the sample code from [https://github.com/zxsRambo/competition](https://github.com/zxsRambo/competition)
-### 2.1 Environment setup
+### 2.2 Environment setup
 Docker is used by default to set up the competition environment. Beginners to dockers may need to refer to the docker tutorial in [https://docker-curriculum.com/](https://docker-curriculum.com/). 
-#### 2.1.0 Set up a docker environment
+#### 2.2.1 Set up a docker environment
 There are two ways to set up the docker environment.
 
 **Option 1. Use the default docker image.** One basic image has been built in advance, which sets up the environment for CityFlow, Tensorflow and Keras.
+
 You can pull this image from DockerHub to your computer by the following command:
 
 ```bash
@@ -54,26 +54,26 @@ docker pull synthzxs/competition:latest
 docker tag synthzxs/competition competition
 ```
 
-Or, you can download the image from the online box ([https://jbox.sjtu.edu.cn/l/vuB3o5](https://jbox.sjtu.edu.cn/l/vuB3o5)), and load this image by:
+Or, you can download the image from Google Drive （[https://drive.google.com/file/d/1A9Q4Mj2GS6vhizKWHS0DKZkiXeBnn5_9/view?usp=sharing](https://drive.google.com/file/d/1A9Q4Mj2GS6vhizKWHS0DKZkiXeBnn5_9/view?usp=sharing）)) or
+Baidu Yun（[https://pan.baidu.com/s/1DZkO_rtsWm0hvs4y8y55qw](https://pan.baidu.com/s/1DZkO_rtsWm0hvs4y8y55qw）)) and load this image by:
 
 ```bash
 docker load --input competition:latest.tar
 ```
 
-**Option 2. Build your own docker image using dockerfile.** The original dockerfile is provided and the images can be built from scratch. The guide to build such a image is as follows. You need run the following command in ./Docker/ 
+**Option 2. Build your own docker image using dockerfile.** The original dockerfile is provided and the images can be built from scratch. The guide to build such an image is as follows. You need to run the following command in ./Docker/ . The dockerfile is placed in the folder of ./Docker/
 
 ```bash
 docker build -t competition -f competition.dockerfile --rm context/
 ```
 
-#### 2.1.1 Check the environment
+#### 2.2.2 Check the environment
 
 ```bash
-docker run -it --rm -v local_absolute_path:/competition competition:latest /bin/bash
-cd /competition
+docker run -it --rm -v local_absolute_path:/competition -w /competition competition:latest /bin/bash
 ```
 
-The command above will build a docker container, where the **local absolute directory** of your project is mounted in the contrainner. Everytime you want to run a code, please remember to start a container and run the code inside the container.
+The command above will build a docker container, where the **local absolute directory** of your project is mounted to a contrainner. If you want to run the code, please remember to start a container and run the code inside the container.
 
 When the image is successfully built in the system, you can check whether the environment is set up correctly by the following commands:
 
@@ -81,59 +81,59 @@ When the image is successfully built in the system, you can check whether the en
 python3 -c "import engine" # success if no error
 ```
 
-### 2.2 Run the simulator with the default signal plan
+### 2.3 Run simulator with the default signal plan
 You can first run the simulator using the default signal plan which is defined in the road network file. The command is:
 
 ```bash
-python3 run_default_plan.py --scenario 1
+python3 run_default_plan.py --scenario "uniform_200"
 ```
 
-Here we use an integer to stand for a scenario and commands below are similar. **Default scenario is 0.**
-
-In run_default_plan.py, the main \
-
-
-code segment is shown below, where the simulator (Engine) takes road netwrok and traffic data as input and operates the default signal plan.
+In run_default_plan.py, the main code segment is shown below, where the simulator (Engine) takes road netwrok and traffic data as input and operates the default signal plan.
 
 ```python
-rlTrafficLight = False # this will allow the default signal plan in road network
+args = parse_arguments()
+num_step = args.num_step
 eng = engine.Engine(sim_setting_default["interval"],
                     sim_setting_default["threadNum"],
                     sim_setting_default["saveReplay"],
                     sim_setting_default["rlTrafficLight"],
                     sim_setting_default["changeLane"])
-roadnetFile = "data/uniform_200/roadnet.json"
-flowFile = "data/uniform_200/flow.json"
+roadnetFile = "data/{}/roadnet.json".format(args.scenario)
+flowFile = "data/{}/flow.json".format(args.scenario)
 eng.load_roadnet(roadnetFile)
-eng.load_flow(flowFile)	
+eng.load_flow(flowFile)
+
 for step in range(num_step):
-	eng.next_step()
+    eng.next_step()
     eng.get_...()
     ...
 ```
 
-### 2.3 Run the simulator by reading a signal plan from file
-Then, you can also prepare a signal plan file and run the simulator using it. The command is:
+### 2.4 Run the simulator by reading a signal plan from file
+You can run the simulator by reading a traffic signal plan from the file. The command is:
 
 ```bash
-python3 run_signal_plan.py --scenario 1
+python3 run_signal_plan.py --scenario "uniform_200"
 ```
 
-This customized signal plan will replace the default plan to control traffic signal. The signal plan takes the format that the first line is fixed as a header 'phase' and the following lines are the indices of the phase for each second. The rule about the phase order is defined in Section 1 (signal timing plan file), and the meaning of the phase indices will be introduced in Section 3. A sample signal plan can is as follows:
+"uniform_200" is a folder name, which includes three files: road network file, traffic flow file, and a traffic signal plan.
+
+In the signal plan file, the first row is a header indicating the intersection name, seperated by '\t'. Following that, each line is one second, and each column is the selected phase for that corresponding intersection. A special phase number 0 indicating yellow light when switching from one phase to another. a mandatory 5-second yellow phase (represented ass 0) is applied if and only if when the phase is going to change. A sample signal plan can is as follows:
+
 ```
-phase
-1
-1
-0
-0
-0
-0
-0
-2
+intersection_1_1  intersection_1_2
+1  2
+1  2
+0  2
+0  0
+0  0
+0  0
+0  0
+2  0
 ...
 ```
 
-The follwing code segment in 'run_signal_plan.py' illustrates how to run a pre-defined signal plan from file. The 'rlTrafficLight' must be set True to ignore the default signal plan.  
+The follwing code segment in 'run_signal_plan.py' illustrates how to run a pre-defined signal plan from file. The 'rlTrafficLight' must be set "True" to ignore the default signal plan.  
 
 ```python
 eng = engine.Engine(sim_setting_control["interval"],
@@ -141,83 +141,90 @@ eng = engine.Engine(sim_setting_control["interval"],
                     sim_setting_control["saveReplay"],
                     sim_setting_control["rlTrafficLight"],
                     sim_setting_control["changeLane"])
-roadnetFile = "data/uniform_200/roadnet.json"
-flowFile = "data/uniform_200/flow.json"
-planFile = "data/uniform_200/signal_plan.txt"
+roadnetFile = "data/{}/roadnet.json".format(args.scenario)
+flowFile = "data/{}/flow.json".format(args.scenario)
+planFile = "data/{}/signal_plan_{}.txt".format(args.scenario, args.scenario)
+eng = engine.Engine(sim_setting_control["interval"],
+                    sim_setting_control["threadNum"],
+                    sim_setting_control["saveReplay"],
+                    sim_setting_control["rlTrafficLight"],
+                    sim_setting_control["changeLane"])
+roadnetFile = "data/{}/roadnet.json".format(args.scenario)
+flowFile = "data/{}/flow.json".format(args.scenario)
+planFile = "data/{}/signal_plan.txt".format(args.scenario)
 eng.load_roadnet(roadnetFile)
 eng.load_flow(flowFile)
-plan = open(planFile)
-plan.readline()
+plan = pd.read_csv(planFile, sep="\t", header=0, dtype=int)
+intersection_id = plan.columns[0]
 for step in range(num_step):
-	phase = int(plan.readline())
-	eng.set_tl_phase("intersection_1_1", phase)
+    phase = plan.loc[step]
+    eng.set_tl_phase(intersection_id, phase) 
     eng.next_step()
-    eng.get_...()  
+    eng.get_...()
+    ...
 ```
 
-### 2.4  Evaluation
+### 2.5  Evaluation
 
-You can just run the following command with a specific scenario to get the evaluation result. 
+You can run the following command with a specific scenario to get the evaluation result. 
 
 ```bash
-python3 evaluate.py --scenario 1
+python3 evaluate.py --scenario "uniform_200" --num_step 3600
 ```
 
-evaluate.py takes the signal plan as the input and outputs a score for the proposed method. And it is very simple to run this code.
+evaluate.py takes the signal plan as the input and outputs a score for the proposed method. 
 
 ```python
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--scenario", type=int, default=0)     
-    args = parser.parse_args()
-
-    sim_setting = sim_setting_control
-    sim_setting["num_step"] = 3600
-
-    evaluate_one_traffic(sim_setting, args.scenario)
+    args = parse_arguments()
+    sim_setting = sim_setting_control
+    sim_setting["num_step"] = args.num_step
+    evaluate_one_traffic(sim_setting, args.scenario)
 ```
 
 ## 3. Traffic Signal Controller Sample Code
 
-Here we provide a sample code to illustrate how to generate a traffic signal plan based on the traffic environment. The algorithms used here is self-organizing traffic light (SOTL) and reinforcement learning. 
-The sample code is here: [https://github.com/zxsRambo/competition](https://github.com/zxsRambo/competition) and you can use following commands to run these two methods respectively.
+Here we provide a sample code to illustrate how to generate a traffic signal plan through interacting with the simulator. 
+The sample code is here: [https://github.com/zxsRambo/competition](https://github.com/zxsRambo/competition)
+In the sample code, we implement two baseline methods: Self-organizing traffic light (SOTL) and reinforcement learning. 
+
+You can run SOTL using the following command:
 
 ```bash
-python3 run_sotl.py --scenario 1
+python3 run_sotl.py --scenario "uniform_200"
 ```
 
+You can run a basic reinforcement learning code using the following command:
+
 ```bash
-python3 run_rl.py --scenario 1
+python3 run_rl.py --scenario "uniform_200"
 ```
 
 ### 3.1 Preliminary
 
-![图片](https://uploader.shimo.im/f/tTimLWAs6ZwYxcsf.png!thumbnail)
+![图片](https://uploader.shimo.im/f/Bfbuv2Q7rcQgvit0.png!thumbnail)
 
 Figure 1 Description of the intersection
 
-* **Road**: For an intersection, there are several starting roads from which vehicles come. In Figure 1 shows a typical intersection with four starting roads named as 'Road_W', 'Road_S', 'Road_E', and 'Road_N' respectively.
-* **Lane**: Each starting road can be divided into one or multiple lanes, indexed by 0, 1, ... from the inside to the outside. Lane_id = road_id_{i}, where i is the lane index.
-* **Road****l****ink (road id - road id)**: A roadlink is defined as the traffic moving from one road towards another road, i.e., Road_W->Road_E. Note that there might be more than one lane for each road in a specific roadlink, e.g., there are two lanes on the Road_W towards Road_E. Roadlinks are contained in the list of intersection["roadLinks"]. Each roadlink is stored in a dictionary like:
+- Road**: For an intersection, there are two kinds of roads: start road and end road. Start road is where a car enters an intersection; end road is where a car leaves an intersection. Figure 1 shows a typical intersection with four start roads and four end roads.
+- **Lane**: Each road can be divided into one or multiple lanes, indexed by 0, 1, ... from the inner lane to the outter lane. Lane_id = road_id_{i}, where i is the lane index.
+- **Road****l****ink (road id - road id)**: A roadlink is defined as the traffic moving from one start road towards another end road. Roadlinks are contained in the list of intersection["roadLinks"]. Each roadlink is stored in a dictionary like:
 
 ```python
 road_link = {"type":..., "startRoad":..., "endRoad":...,
              "direction":..., "laneLinks":...}
 ```
 
-* Lanelink: A roadlink consist of several lanelinks. The dictionary of lanelink is like:
+* **Lanelink**: A roadlink consists of several lanelinks. The dictionary of lanelink is like:
 
 ```python
 lane_link = {"startLaneIndex":..., "endLaneIndex":..., "points":...}
 ```
 
-The part of points can be neglected for the control method design. "startLaneIndex" means the lane index of the start road while "endLaneIndex" is the lane index of the end road.
+The part of points are the geometric points to define the lane physical positions. "startLaneIndex" means the lane index of the start road while "endLaneIndex" is the lane index of the end road.
 * **Signal phase: **A specific combination of roadlinks can form a signal phase.
 
-Given a road network, all the components mentioned above are defined beforehand. You are suggested to read the file of roadnet at the beginning. It is very important to figure out the mapping from lanes to the signal phase, because in the simulator, you can only get information like the number of vehicles in the lane level but you are required to control the signal phase rather than a single lane. 
-
-Here is an example of a control algorithm. In these codes, you will know how to get features from the simulator, how to map lanes to a phase, and how to set the phase more clearly.
-## 3.2 Read traffic environment from simulator 
+### 3.2 Read traffic environment from simulator 
 In the [cityflow_env.py](https://github.com/zxsRambo/competition/blob/master/cityflow_env.py), a class of the cityflow environment is provided. There is a function to get the state features of the environment.
 
 ```python
@@ -241,7 +248,7 @@ def get_state(self):
 
 ### 3.3 Calculate traffic signal plans
 
-As mentioned above, for a control algorithm, the mapping from lanes to a phase is crucial. We obtain the mapping by the function ***parse_roadnet(roadnetfile)***.
+As mentioned above, for a control algorithm, the mapping from lanes to a phase is crucial. We obtain the mapping by the function ***parse_roadnet(roadnetfile) ***in the*** ***[utility.py](https://github.com/zxsRambo/competition/blob/master/utility.py).
 
 The first step is to read the roadnet json file into a dictionary with the intersection_id as the key and the details of this intersection as the value.
 
@@ -306,12 +313,27 @@ for phase_i in range(1, len(intersection["trafficLight"]["lightphases"])):
     lane_phase_info_dict[intersection['id']]["phase_roadLink_mapping"][phase_i] = lane_pair
 ```
 
-The information of phases is stored in the list of intersection["trafficLight"]["lightphases"] and the index of the list just represents a phase. Note that the phase #0 is ignored since it serves as the yellow signal and it is not controlled by the algorithm. 
+The information of phases is stored in the list of intersection["trafficLight"]["lightphases"] which is listed below. The index of the list represents a phase. Note that the phase #0 is ignored since it serves as the yellow signal and it is not controlled by the algorithm. 
+
+```
+"lightphases": [
+  {"time": 5, "availableRoadLinks": []},
+  {"time": 30, "availableRoadLinks": [0, 4]},
+  {"time": 30, "availableRoadLinks": [2, 7]},
+  {"time": 30, "availableRoadLinks": [1, 5]},
+  {"time": 30, "availableRoadLinks": [3, 6]},
+  {"time": 30, "availableRoadLinks": [0, 1]},
+  {"time": 30, "availableRoadLinks": [4, 5]},
+  {"time": 30, "availableRoadLinks": [2, 3]},
+  {"time": 30, "availableRoadLinks": [6, 7]},
+  ]
+```
+
 Each phase contains a certain number of roadlinks so given available roadlinks, lanes of the phase can be known through roadLink_lane_pair.
 
 #### 3.3.1 SOTL method
 
-As for the SOTL([run_sotl.py](https://github.com/zxsRambo/competition/blob/master/run_sotl.py)), it is a simple adaptive method for traffic signal control.
+As for the SOTL(run_sotl.py), it is a simple adaptive method for traffic signal control.
 
 ```python
 def choose_action(self, state):
@@ -326,7 +348,6 @@ def choose_action(self, state):
 ```
 
 There are some pre-defined parameters, *minimum green time **\**phi,* *minimum waiting vehicles* *on the lanes with a green signal*, and *the threshold of waiting vehicles on the lanes with a red signal*. When the following three conditions are satisfied, the phase will be set to the next one.
-
 (1) the time of current phase exceeds the minimum green time \phi;
 (2) the number of "green vehicles" is less than the min waiting vehicles on green lanes;
 (3) the number of "red vehicles" surpasses the threshod of waiting vehicles on red lanes;
@@ -335,10 +356,10 @@ There are some pre-defined parameters, *minimum green time **\**phi,* *minimum w
 
 Apart from SOTL, a simple deep q-learning algorithm ([run_rl.py](https://github.com/zxsRambo/competition/blob/master/run_rl.py)) is also provided to calculate traffic signal plan. In this sample code, there are following definitions.
 
-* state: number of vehicles on the starting lane, current phase 
-* reward:  the total number of waiting vehicles on the starting lane
-* action: set the signal to some phase every 10 seconds
-* model: DQN with 2 hidden layers
+- state: number of vehicles on the starting lane, current phase 
+- reward:  the total number of waiting vehicles on the starting lane
+- action: set the signal to some phase every 10 seconds
+- model: DQN with 2 hidden layers
 
 The following code segement illustrates these four definitions in the sample code.
 
@@ -351,11 +372,16 @@ state = np.reshape(state, [1, state_size])
 # action definition in run_rl.py
 action = phase_list[agent.choose_action(state)]
 
-# reward function in CityFlow.py
-lane_waiting_vehicle_count = self.eng.get_lane_waiting_vehicle_count()
-reward = -1 * sum(list(lane_waiting_vehicle_count.values()))  
+# reward defined in CityFlow_env.py
+reward = env.get_reward() 
+'''
+def get_reward():
+   lane_waiting_vehicle_count = self.eng.get_lane_waiting_vehicle_count()
+  reward = -1 * sum(list(lane_waiting_vehicle_count.values())) 
+  return reward
+'''
 
-# model network in agent.py
+# model network defined in dqn_agent.py
 model = Sequential()
 model.add(Dense(40, input_dim=self.state_size, activation='relu'))
 model.add(Dense(40, activation='relu'))
@@ -366,9 +392,9 @@ Please note that this reinforcement learning algorithm is just for your referenc
 
 ### 3.4 Feed one traffic signal to simulator
 
-In particular, we recommend that you implement your control method in an agent class as we write in [agent.py](https://github.com/zxsRambo/competition/blob/master/agent.py). A function of choose_action in this class return an action to tell the simulator next phase that should be set.
+In particular, we recommend that you implement your control method in an agent class as we write in sotl_agent.py and dqn_agent.py. A function of choose_action returns an action indicating the phase to be set in the simulator.
 
-In [cityflow_env.py](https://github.com/zxsRambo/competition/blob/master/cityflow_env.py), the step function in the cityflow_env class controls the simulator to carry out an action. Please pay attention that there is a mandatory 5-second yellow signal when the phase is going to change. And then the phase is set through the function ***self.eng.set_tl_phase("intersection_1_1", self.current_phase)***. Two paramters of set_tl_phase are the intersection_id and phase_id.
+In cityflow_env.py, the step function in the cityflow_env class controls the simulator to carry out an action. And then the phase is set through the function ***self.eng.set_tl_phase(******self.intersection_id******, self.current_phase)***. Two paramters of set_tl_phase are the intersection_id and phase_id.
 
 ```python
 def step(self, next_phase):
@@ -378,35 +404,37 @@ def step(self, next_phase):
         self.current_phase = next_phase
         self.current_phase_time = 1
 
-    self.eng.set_tl_phase("intersection_1_1", self.current_phase)
+    self.eng.set_tl_phase(self.intersection_id, self.current_phase)
     self.eng.next_step()
     self.phase_log.append(self.current_phase)
 ```
 
+### 3.5 Record your traffic signal plan
+
+Everytime when you finish controlling, the traffic signal plan can be recorded by runing 'env.log()', like in the 'run_sotl.py' and 'run_rl.py'. 
+
+```python
+# defined in CityFlow_env.py
+env.log()
+'''
+def log(self):
+    df = pd.DataFrame({self.intersection_id: self.phase_log[:self.num_step]})
+    if not os.path.exists(self.config['data']):
+        os.makedirs(self.config['data'])
+    df.to_csv(os.path.join(self.config['data'], 'signal_plan.txt'), index=None
+'''
+```
+
 ## 4. Data
 
-First stage:
+Game Data
 
-| uniform_1_1_200   | scenario_0   | 
-|:----:|:----:|
-| uniform_1_1_400   | scenario_1   | 
-| uniform_1_1_600   | scenario_2   | 
-| synthetic-day-p5-d0-WE4435-EW5287-SN5287-NS5287-WN3582-ES3921-NE3921-SW3921-35641-9h-2145   | scenario_3   | 
-| hangzhou_baochu_tiyuchang_1h_8_9_2231.json   | scenario_4   | 
-| hangzhou_kangning_huazhong_1h_7_8_827.json   | scenario_5   | 
-| hangzhou_baochu_tiyuchang_1h_2021   | scenario_6   | 
-| hangzhou_baochu_tiyuchang_1h_7_8_1848.json   | scenario_7   | 
-| hangzhou_shenban_shixiang_1h_7_8_1671.json   | scenario_8   | 
-
-Second stage:
-| synthetic-day-p3-d0-WE3985-EW4754-SN4905-NS4905-WN3226-ES3538-NE3620-SW3620-32553-21h-1052.json   | scenario_0   | 
-|:----:|:----:|
-| hangzhou_kangning_huazhong_1h_8_9_743.json   | scenario_1   | 
-| hangzhou_qingchun_yanan_1h_7_8_1289.json   | scenario_2   | 
-| hangzhou_qingchun_yanan_1h_8_9_1417.json   | scenario_3   | 
-| hangzhou_shenban_shixiang_1h_8_9_2032.json   | scenario_4   | 
-| hangzhou_tianmushan_xueyuan_1h_7_8_1969.json   | scenario_5   | 
-| hangzhou_tianmushan_xueyuan_1h_8_9_2159.json   | scenario_6   | 
+| hangzhou_bc_tyc_1h_8_9_2231 |
+| :-------------------------: |
+|  hangzhou_kn_hz_1h_7_8_827  |
+|   hangzhou_bc_tyc_1h_2021   |
+| hangzhou_bc_tyc_1h_7_8_1848 |
+| hangzhou_sb_sx_1h_7_8_1671  |
 
 Detailed information can be found:
 [https://shimo.im/docs/dd5BEMNd2LQOqjJG](https://shimo.im/docs/dd5BEMNd2LQOqjJG)
@@ -417,47 +445,47 @@ Detailed information can be found:
 ### 5.1 Overall Score
 
 For each test scenario i, we have a baseline travel time b_i, then the score of the ith scenario is computed as the **relative improvement over the baseline results**:
+![图片](https://uploader.shimo.im/f/W3EE3j5KBDULyr2u.png!thumbnail)
 
-![图片](https://uploader.shimo.im/f/sv8DISdWJOIdCe3Z.png!thumbnail)
+The baseline result is based on the result from SOTL algorithm, which is provided in the sample code. 
 
 For n different scenarioes, the overall score is:
-
 ![图片](https://uploader.shimo.im/f/yEehUkng6XIpLnaR.png!thumbnail)
 
 ### 5.2 Timeline
 
-April 5th, First stage starts 
-April 12th, First stage ends, second stage starts
-April 20th, Second stage ends
+March 15th, First stage starts 
+March 25th, First stage ends, second stage starts
+April 15th, Second stage ends
 April 27th, Announcement 2050
 
 ### 5.3 Submission Instructions
 
-#### 5.3.1 First Stage: Optimizing training traffic 
+#### 5.3.1 First Stage: submitting signal plan files 
 
-During the first stage, each team is required to submit a text file describing the signal timing for each test scenario. This file should be formated according to the following instructions.
+- This file needs to have same format with 'signal_plan.txt'. 
+- The file needs to have a '.txt' extension.
+- Each row represents a signal phase at that second.
+- A mandatory 5-second yellow phase (represented as 0) is applied if and only if when the phase is going to change.
+- There should be T+1 rows in this file. (First row for the header, and the next T rows for the signal phase). T is the length of the experiment in seconds.
+- All signal timing files need to be put into 'signal_plan_your_team_id.zip' and submitted together.
+  [signal_plan.txt](https://uploader.shimo.im/f/BdtT2wcYyFYYKbcO.txt)
 
-* This file needs to have same format with 'signal_plan_scenario_x.txt'. , where x=1, 2, 3, ..., 
-* The file needs to have a '.txt' extension.
-* Each row represents a signal phase at that second.
-* There should be T+1 rows in this file. (First row for the header, and the next T rows for the signal phase). T is the length of the experiment in seconds.
-* All signal timing files need to be put into 'signal_plan_your_team_id.zip' and submitted together.
-[signal_plan.txt](https://uploader.shimo.im/f/me044y6DgIY6tkgg.txt)
 
-
-#### 5.3.2 Second Stage: Model being tested on testing traffic
+#### 5.3.2 Second Stage: submitting the trained model
 
 During the second stage, each team is required to submit a docker image and a copy of excutable code to run on this docker image. 
 The docker image needs to satisfy the following requirements:
 
-* The docker image should be formated as a 'competition_your_team_id.tar' file.
-* The size of the docker image should not exceed 10 GB.
-* The docker image should be compatible with docker-ce-xxx.
+- The docker image should be formated as a 'competition_your_team_id.tar' file.
+- The size of the docker image should not exceed 10 GB.
+- The docker image should be compatible with docker-ce-xxx.
 
 The code should be 
-* The code should be compressed in a 'code_your_team_id.zip' file.
-* The main entrance to the code should be runexp.py.
-* One should be able to run the code by excuting the following bash command.
+
+- The code should be compressed in a 'code_your_team_id.zip' file.
+- The main entrance to the code should be runexp.py.
+- One should be able to run the code by excuting the following bash command.
 
 ```bash
 docker load -i your_image_name.tar
