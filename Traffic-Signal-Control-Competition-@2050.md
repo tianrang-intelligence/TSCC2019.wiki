@@ -24,7 +24,7 @@ Traffic signal controller generates traffic signal plan and the simulator takes 
 
 For those vehicles which complete the trip from the starting road to the ending road, we define the timestamp it reaches the destination (enter the last road segment) as t_e. Then the travel time is defined as the time difference between its starting time t_s and ending time t_e and it is calculated by:
 
-<div align="center"><img width="100" height="50" src="https://uploader.shimo.im/f/WvuJ2Yv3s7QoKWhZ.png!thumbnail"/></div>
+<div align="center"><img width="150" height="30" src="https://uploader.shimo.im/f/WvuJ2Yv3s7QoKWhZ.png!thumbnail"/></div>
 
 ![图片](https://uploader.shimo.im/f/WvuJ2Yv3s7QoKWhZ.png!thumbnail)
 
