@@ -169,7 +169,7 @@ for step in range(num_step):
 
 ### 2.5  Evaluation
 
-You can run the following command with a specific scenario to get the evaluation result. 
+You can run the following command with a specific scenario to get the evaluation result. The 'num_step', 3600 by default, determines the evaluation time and need be identical to the running time of the signal plan.
 
 ```bash
 python3 evaluate.py --scenario "hangzhou_bc_tyc_1h_7_8_1848" --num_step 3600
