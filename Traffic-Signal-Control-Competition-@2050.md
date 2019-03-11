@@ -27,9 +27,11 @@ For those vehicles which complete the trip from the starting road to the ending 
 ![图片](https://uploader.shimo.im/f/WvuJ2Yv3s7QoKWhZ.png!thumbnail)
 
 As for the rest of the vehicles which have not reached the destination when the system time is over at timestamp T_max, their travel time is calculated as:
+
 ![图片](https://uploader.shimo.im/f/sWsGoqQCPoQVvanH.png!thumbnail)
 
 Then for one test scenario, the metric **Travel Time** is calculated as the average travel time of all vehicles:
+
 ![图片](https://uploader.shimo.im/f/C6ACttroHmMaYLgb.png!thumbnail)
 where n is the number of vehicles.
 
@@ -206,9 +208,9 @@ python3 run_rl.py --scenario "uniform_200"
 
 Figure 1 Description of the intersection
 
-- Road**: For an intersection, there are two kinds of roads: start road and end road. Start road is where a car enters an intersection; end road is where a car leaves an intersection. Figure 1 shows a typical intersection with four start roads and four end roads.
+- **Road**: For an intersection, there are two kinds of roads: start road and end road. Start road is where a car enters an intersection; end road is where a car leaves an intersection. Figure 1 shows a typical intersection with four start roads and four end roads.
 - **Lane**: Each road can be divided into one or multiple lanes, indexed by 0, 1, ... from the inner lane to the outter lane. Lane_id = road_id_{i}, where i is the lane index.
-- **Road****l****ink (road id - road id)**: A roadlink is defined as the traffic moving from one start road towards another end road. Roadlinks are contained in the list of intersection["roadLinks"]. Each roadlink is stored in a dictionary like:
+- **Roadlink (road id - road id)**: A roadlink is defined as the traffic moving from one start road towards another end road. Roadlinks are contained in the list of intersection["roadLinks"]. Each roadlink is stored in a dictionary like:
 
 ```python
 road_link = {"type":..., "startRoad":..., "endRoad":...,
@@ -222,7 +224,7 @@ lane_link = {"startLaneIndex":..., "endLaneIndex":..., "points":...}
 ```
 
 The part of points are the geometric points to define the lane physical positions. "startLaneIndex" means the lane index of the start road while "endLaneIndex" is the lane index of the end road.
-* **Signal phase: **A specific combination of roadlinks can form a signal phase.
+* **Signal phase**: A specific combination of roadlinks can form a signal phase.
 
 ### 3.2 Read traffic environment from simulator 
 In the [cityflow_env.py](https://github.com/zxsRambo/competition/blob/master/cityflow_env.py), a class of the cityflow environment is provided. There is a function to get the state features of the environment.
@@ -248,7 +250,7 @@ def get_state(self):
 
 ### 3.3 Calculate traffic signal plans
 
-As mentioned above, for a control algorithm, the mapping from lanes to a phase is crucial. We obtain the mapping by the function ***parse_roadnet(roadnetfile) ***in the*** ***[utility.py](https://github.com/zxsRambo/competition/blob/master/utility.py).
+As mentioned above, for a control algorithm, the mapping from lanes to a phase is crucial. We obtain the mapping by the function ***parse_roadnet(roadnetfile)*** in the [utility.py](https://github.com/zxsRambo/competition/blob/master/utility.py).
 
 The first step is to read the roadnet json file into a dictionary with the intersection_id as the key and the details of this intersection as the value.
 
@@ -347,7 +349,7 @@ def choose_action(self, state):
     return self.action
 ```
 
-There are some pre-defined parameters, *minimum green time **\**phi,* *minimum waiting vehicles* *on the lanes with a green signal*, and *the threshold of waiting vehicles on the lanes with a red signal*. When the following three conditions are satisfied, the phase will be set to the next one.
+There are some pre-defined parameters, *minimum green time* phi, *minimum waiting vehicles* *on the lanes with a green signal*, and *the threshold of waiting vehicles on the lanes with a red signal*. When the following three conditions are satisfied, the phase will be set to the next one.
 (1) the time of current phase exceeds the minimum green time \phi;
 (2) the number of "green vehicles" is less than the min waiting vehicles on green lanes;
 (3) the number of "red vehicles" surpasses the threshod of waiting vehicles on red lanes;
