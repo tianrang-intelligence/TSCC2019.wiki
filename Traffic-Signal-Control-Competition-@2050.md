@@ -88,7 +88,7 @@ python3 -c "import engine" # success if no error
 You can first run the simulator using the default signal plan which is defined in the road network file. The command is:
 
 ```bash
-python3 run_default_plan.py --scenario "uniform_200"
+python3 run_default_plan.py --scenario "hangzhou_bc_tyc_1h_7_8_1848"
 ```
 
 In run_default_plan.py, the main code segment is shown below, where the simulator (Engine) takes road netwrok and traffic data as input and operates the default signal plan.
@@ -116,10 +116,10 @@ for step in range(num_step):
 You can run the simulator by reading a traffic signal plan from the file. The command is:
 
 ```bash
-python3 run_signal_plan.py --scenario "uniform_200"
+python3 run_signal_plan.py --scenario "hangzhou_bc_tyc_1h_7_8_1848"
 ```
 
-"uniform_200" is a folder name, which includes three files: road network file, traffic flow file, and a traffic signal plan.
+"hangzhou_bc_tyc_1h_7_8_1848" is a folder name, which includes three files: road network file, traffic flow file, and a traffic signal plan.
 
 In the signal plan file, the first row is a header indicating the intersection name, seperated by '\t'. Following that, each line is one second, and each column is the selected phase for that corresponding intersection. A special phase number 0 indicating yellow light when switching from one phase to another. a mandatory 5-second yellow phase (represented ass 0) is applied if and only if when the phase is going to change. A sample signal plan can is as follows:
 
@@ -172,7 +172,7 @@ for step in range(num_step):
 You can run the following command with a specific scenario to get the evaluation result. 
 
 ```bash
-python3 evaluate.py --scenario "uniform_200" --num_step 3600
+python3 evaluate.py --scenario "hangzhou_bc_tyc_1h_7_8_1848" --num_step 3600
 ```
 
 evaluate.py takes the signal plan as the input and outputs a score for the proposed method. 
@@ -194,13 +194,13 @@ In the sample code, we implement two baseline methods: Self-organizing traffic l
 You can run SOTL using the following command:
 
 ```bash
-python3 run_sotl.py --scenario "uniform_200"
+python3 run_sotl.py --scenario "hangzhou_bc_tyc_1h_7_8_1848"
 ```
 
 You can run a basic reinforcement learning code using the following command:
 
 ```bash
-python3 run_rl.py --scenario "uniform_200"
+python3 run_rl.py --scenario "hangzhou_bc_tyc_1h_7_8_1848"
 ```
 
 ### 3.1 Preliminary
