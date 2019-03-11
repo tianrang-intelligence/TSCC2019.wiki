@@ -28,7 +28,7 @@ For those vehicles which complete the trip from the starting road to the ending 
 
 As for the rest of the vehicles which have not reached the destination when the system time is over at timestamp T_max, their travel time is calculated as:
 
-![图片](https://uploader.shimo.im/f/sWsGoqQCPoQVvanH.png!thumbnail)
+![图片](https://uploader.shimo.im/f/sWsGoqQCPoQVvanH.png!thumbnail){:height="100" width="100"}
 
 Then for one test scenario, the metric **Travel Time** is calculated as the average travel time of all vehicles:
 
@@ -41,7 +41,7 @@ Obviously, the objective of this problem is to seek a better signal timing plan 
 
 In this section, we describe how to set up the environment with the simulator and how to run the simulator with the given traffic signal plan. 
 ### 2.1 Sample code download
-Download the sample code from [https://github.com/zxsRambo/competition](https://github.com/zxsRambo/competition)
+Download the sample code from [https://github.com/tianrang-intelligence/TSCC2019](https://github.com/tianrang-intelligence/TSCC2019)
 ### 2.2 Environment setup
 Docker is used by default to set up the competition environment. Beginners to dockers may need to refer to the docker tutorial in [https://docker-curriculum.com/](https://docker-curriculum.com/). 
 #### 2.2.1 Set up a docker environment
