@@ -53,8 +53,8 @@ There are two ways to set up the docker environment.
 You can pull this image from DockerHub to your computer by the following command:
 
 ```bash
-docker pull synthzxs/competition:latest
-docker tag synthzxs/competition competition
+docker pull tscc2050/competition:latest
+docker tag tscc2050/competition competition
 ```
 
 Or, you can download the image from Google Drive （[https://drive.google.com/file/d/1A9Q4Mj2GS6vhizKWHS0DKZkiXeBnn5_9/view?usp=sharing](https://drive.google.com/file/d/1A9Q4Mj2GS6vhizKWHS0DKZkiXeBnn5_9/view?usp=sharing）)) or
