@@ -53,7 +53,7 @@ There are two ways to set up the docker environment.
 You can pull this image from DockerHub to your computer by the following command:
 
 ```bash
-docker pull tscc2050/competition:latest
+docker pull tscc2050/competition
 docker tag tscc2050/competition competition
 ```
 
@@ -61,7 +61,7 @@ Or, you can download the image from Google Drive （[https://drive.google.com/fi
 Baidu Yun（[https://pan.baidu.com/s/1DZkO_rtsWm0hvs4y8y55qw](https://pan.baidu.com/s/1DZkO_rtsWm0hvs4y8y55qw）)) and load this image by:
 
 ```bash
-docker load --input competition:latest.tar
+docker load --input competition.tar
 ```
 
 **Option 2. Build your own docker image using dockerfile.** The original dockerfile is provided and the images can be built from scratch. The guide to build such an image is as follows. You need to run the following command in ./Docker/ . The dockerfile is placed in the folder of ./Docker/
@@ -73,7 +73,7 @@ docker build -t competition -f competition.dockerfile --rm context/
 #### 2.2.2 Check the environment
 
 ```bash
-docker run -it --rm -v local_absolute_path:/competition -w /competition competition:latest /bin/bash
+docker run -it --rm -v local_absolute_path:/competition -w /competition competition /bin/bash
 ```
 
 The command above will build a docker container, where the **local absolute directory** of your project is mounted to a contrainner. If you want to run the code, please remember to start a container and run the code inside the container.
