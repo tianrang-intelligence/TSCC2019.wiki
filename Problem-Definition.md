@@ -9,7 +9,7 @@ As shown in figure below, this competition will take a traffic scenario as input
 
 <div align="center"><img width="200" height="200" src="https://uploader.shimo.im/f/ILv7ciL1jaQX33B8.png!thumbnail"/></div>
 
-### Input to traffic signal controller 
+## Input to traffic signal controller 
 
 Traffic signal control takes traffic situation as input. This input comes from the simulator, which requires road network and traffic flow as its input.
 
@@ -17,13 +17,13 @@ Road network describes the geometrical structure of the road network (roads, lan
 
 Traffic flow data describes the planned route of a vehicle. For each vehicle, we have a starting time ts, and a traveling route consisting of each road segment that this vehicle will pass through. 
 
-### Output
+## Output
 
 Traffic signal controller generates traffic signal plan and the simulator takes that as input to run the traffic for the next second. For one intersection, the output of the signal plan is a number per second. This number indicates which phase this intersection will use for this second. In particular, a mandatory 5-second yellow phase (represented as 0) is applied if and only if when the phase is going to change, e.g., from 1 to 2. 
 
-### Evaluation
+## Evaluation
 
-#### Evalutation metric: average travel time. 
+### Evalutation metric: average travel time. 
 
 For those vehicles which complete the trip from the starting road to the ending road, we define the timestamp it reaches the destination (enter the last road segment) as t_e. Then the travel time is defined as the time difference between its starting time t_s and ending time t_e and it is calculated by:
 
@@ -41,7 +41,7 @@ where n is the number of vehicles.
 
 Obviously, the objective of this problem is to seek a better signal timing plan to minimize the average travel time T.
 
-#### Overall Score
+### Overall Score
 
 For each test scenario i, we have a baseline travel time b_i, then the score of the ith scenario is computed as the **relative improvement over the baseline results**:
 ![图片](https://uploader.shimo.im/f/W3EE3j5KBDULyr2u.png!thumbnail)
@@ -50,6 +50,22 @@ The baseline result is based on the result from SOTL algorithm, which is provide
 
 For n different scenarioes, the overall score is:
 ![图片](https://uploader.shimo.im/f/yEehUkng6XIpLnaR.png!thumbnail)
+
+
+##  Submission Requirements
+
+### First Stage: submitting signal plan files 
+
+- This file needs to have same format with '[signal_plan.txt](https://uploader.shimo.im/f/BdtT2wcYyFYYKbcO.txt)'. 
+- The file needs to have a '.txt' extension.
+- Each row represents a signal phase at that second.
+- A mandatory 5-second yellow phase (represented as 0) is applied if and only if when the phase is going to change.
+- There should be T+1 rows in this file. (First row for the header, and the next T rows for the signal phase). T is the length of the experiment in seconds.
+- All signal timing files need to be put into 'signal_plan_your_team_id.zip' and submitted together.
+
+### Second Stage: TBD
+  
+
 
 
 
