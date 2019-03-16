@@ -9,7 +9,7 @@ As shown in figure below, this competition will take a traffic scenario as input
 
 <div align="center"><img width="200" height="200" src="https://uploader.shimo.im/f/ILv7ciL1jaQX33B8.png!thumbnail"/></div>
 
-## Input to traffic signal controller 
+### Input to traffic signal controller 
 
 Traffic signal control takes traffic situation as input. This input comes from the simulator, which requires road network and traffic flow as its input.
 
@@ -17,7 +17,7 @@ Road network describes the geometrical structure of the road network (roads, lan
 
 Traffic flow data describes the planned route of a vehicle. For each vehicle, we have a starting time ts, and a traveling route consisting of each road segment that this vehicle will pass through. 
 
-## Output
+### Output
 
 Traffic signal controller generates traffic signal plan and the simulator takes that as input to run the traffic for the next second. For one intersection, the output of the signal plan is a number per second. This number indicates which phase this intersection will use for this second. In particular, a mandatory 5-second yellow phase (represented as 0) is applied if and only if when the phase is going to change, e.g., from 1 to 2. 
 
@@ -65,6 +65,11 @@ For n different scenarioes, the overall score is:
 
 ### Second Stage: TBD
   
+
+## References
+1. Sample code
+2. Book1
+3. Book2
 
 
 
