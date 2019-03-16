@@ -5,7 +5,7 @@ Traffic congestion is one of the most severe urban issues nowadays, which has re
 
 This competition provides the traffic flow data, traffic scenario data (single intersection), the simulator and a basic signal plan to the participants. During the first stage of the competition, the participants are required to provide the traffic signal plan for that traffic scenario. During the second stage, the participants are required to submit the model that generates the signal plan. The final result is the travel time of vehicles based on the traffic signal plans.
 
-As shown in figure below, this competition will take a traffic scenario as input for a traffic simulator. The participants are required to provide the traffic signal plan for that traffic scenario. The final result is the travel time of vehicles based on the traffic signal plans. 
+As shown in the figure below, this competition will take a traffic scenario as input for a traffic simulator. The participants are required to provide the traffic signal plan for that traffic scenario. The final result is the travel time of vehicles based on the traffic signal plans. 
 
 <div align="center"><img width="200" height="200" src="https://uploader.shimo.im/f/ILv7ciL1jaQX33B8.png!thumbnail"/></div>
 
@@ -13,7 +13,7 @@ As shown in figure below, this competition will take a traffic scenario as input
 
 Traffic signal control takes traffic situation as input. This input comes from the simulator, which requires road network and traffic flow as its input.
 
-Road network describes the geometrical structure of the road network (roads, lanes, intersections). The candidate phases for each intersection are also included in road network file. 
+Road network describes the geometrical structure of the road network (roads, lanes, intersections). The candidate phases for each intersection are also included in the road network file. 
 
 Traffic flow data describes the planned route of a vehicle. For each vehicle, we have a starting time ts, and a traveling route consisting of each road segment that this vehicle will pass through. 
 
@@ -48,7 +48,7 @@ For each test scenario i, we have a baseline travel time b_i, then the score of 
 
 The baseline result is based on the result from SOTL algorithm, which is provided in the sample code. 
 
-For n different scenarioes, the overall score is:
+For n different scenarios, the overall score is:
 ![图片](https://uploader.shimo.im/f/yEehUkng6XIpLnaR.png!thumbnail)
 
 
@@ -56,12 +56,11 @@ For n different scenarioes, the overall score is:
 
 ### First Stage: submitting signal plan files 
 
-- This file needs to have same format with '[signal_plan.txt](https://uploader.shimo.im/f/BdtT2wcYyFYYKbcO.txt)'. 
+- This file needs to have the same format with '[signal_plan.txt](https://uploader.shimo.im/f/BdtT2wcYyFYYKbcO.txt)'. 
 - The file needs to have a '.txt' extension.
 - Each row represents a signal phase at that second.
 - A mandatory 5-second yellow phase (represented as 0) is applied if and only if when the phase is going to change.
 - There should be T+1 rows in this file. (First row for the header, and the next T rows for the signal phase). T is the length of the experiment in seconds.
-- All signal timing files need to be put into 'signal_plan_your_team_id.zip' and submitted together.
 
 ### Second Stage: TBD
   
