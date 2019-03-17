@@ -25,7 +25,7 @@ Top 10 teams in the first stage will be awarded:
 
 - Accommodations provided during the final stage.
 
-- Reimbursement applicable (¥2000 for each domestic participant, $1000 for each foreign participant, one member per team)
+- Reimbursement applicable (¥2000 for each domestic participant, up to two members per team; $1000 for each foreign participant, one member per team).
 
 
 Gold Medal (1st Place): ¥30,000 and Supreme Computational Package
