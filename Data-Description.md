@@ -14,7 +14,7 @@ and [Flow File Format](https://cityflow.readthedocs.io/en/latest/flow.html)
 respectively. The road network shares the same structure equipped with four types of roads (East, West, South, North) and two kinds of lanes
 (Through, Left). According to the road network, the traffic flow file contains eight types of traffic flows (East-Trough, East-Left, West-Trough, ...). 
 
-What's more, the name of each scenario conveys the location, time and traffic volume in this scenario.
+What's more, the name of each scenario conveys the location, time and traffic volume of this scenario.
 For instance, "hangzhou_bc_tyc_1h_8_9_2231"
 defines a scenarios where the location is "bc_tyc" in Hangzhou 
 and the traffic flow starts from 8'clock to 9'clock with 2231 vehicles entering into this scenario within this one hour.
