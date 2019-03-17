@@ -8,7 +8,7 @@ We provide 5 traffic scenarios in total in the first stage, where we extract rea
 | hangzhou_bc_tyc_1h_7_8_1848 |
 | hangzhou_sb_sx_1h_7_8_1671  |
 
-Each scenario includes both road network (roadnet.json) and traffic flow file (flow.json), whose format are defined in 
+Each scenario includes both road network (roadnet.json) and traffic flow file (flow.json), whose formats are defined in 
 [Roadnet File Format](https://cityflow.readthedocs.io/en/latest/roadnet.html) 
 and [Flow File Format](https://cityflow.readthedocs.io/en/latest/flow.html)
 respectively. The road network shares the same structure equipped with four types of roads (East, West, South, North) and two kinds of lanes
