@@ -49,10 +49,6 @@ For n different scenarios, the overall score is:
 
 
 ## References
-1. Sample code
-2. Book1
-3. Book2
-
-
-
-
+1. ![Getting Started with CityFlow Simulator](https://github.com/tianrang-intelligence/TSCC2019/wiki/Getting-Started-with-Provided-Simulator)
+2. ![Traffic Signal Controller Sample Code](https://github.com/tianrang-intelligence/TSCC2019/wiki/Traffic-Signal-Controller-Sample-Code)
+3. ![Signal Timing Manual - Second Edition, TRB’s National Cooperative Highway Research Program (NCHRP) Report 812](http://www.trb.org/OperationsTrafficManagement/Blurbs/173121.aspx)
