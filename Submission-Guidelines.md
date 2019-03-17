@@ -1,6 +1,6 @@
 ### First Stage: submitting signal plan files 
 
-- This file needs to have the same format with '[signal_plan.txt](hhttps://github.com/tianrang-intelligence/TSCC2019/tree/master/data/hangzhou_bc_tyc_1h_10_11_2021)'. 
+- This file needs to have the same format with '[signal_plan.txt](https://github.com/tianrang-intelligence/TSCC2019/tree/master/data/hangzhou_bc_tyc_1h_10_11_2021)'. 
 - The file needs to have a '.txt' extension.
 - Each row represents a signal phase at that second.
 - A mandatory 5-second yellow phase (represented as 0) is applied if and only if when the phase is going to change.
