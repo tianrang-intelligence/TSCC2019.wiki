@@ -12,7 +12,7 @@
 
 7. Teams can submit their prediction results anytime during the completion up to five times a day.
 
-8. The competition organizers reserve the right to update the competition timeline if they deem it necessary.
+8. The competition organizers reserve the right to update the competition timeline and rules if they deem it necessary.
 
 
 Important note: Participants who have trouble receiving notification mails from the competition organizer are strongly recommended to check their spam folders.
