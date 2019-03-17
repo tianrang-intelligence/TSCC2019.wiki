@@ -1,0 +1,43 @@
+## Timeline
+
+### Preliminary Stage (2019/03/15 - 2019/03/19)
+
+Release the traffic data of five intersections. You can start exploring and constructing your control framework using this dataset.
+
+ 
+### First Stage (2019/03/20 - 2019/04/15)
+Public testing stage. The scores you get in this stage will be counted for the second stage. During this time period, you are expected to develop your control framework and submit the phase plan.
+
+### Second Stage (2019/04/16 - 2019/04/26)
+Model testing and final stage. The results of this phase will decide the final leaderboard of the competition. During this time period, you are expected to develop and stabilize your control framework and submit the control model.
+
+
+### Announcement (2019/04/27)
+The prizes will be announced.
+
+ 
+
+## Prize 
+
+Top 10 teams in the first stage will be awarded:
+
+- Invitation to Yunqi, Hangzhou, China for the final stage.
+
+- Accommodations provided during the final stage.
+
+- Reimbursement applicable (¥2000 for each domestic participant, $1000 for each foreign participant, one member per team)
+
+
+Gold Medal (1st Place): ¥30,000 and Supreme Computational Package
+
+ 
+
+Silver Medal (2nd Place): ¥20,000 and Surprizing Computational Package
+
+ 
+
+Bronze Medal (3rd Place): ¥10,000 and Computational Package
+
+ 
+
+More prizes, such as travel fund, certificate, or additional cash prize remain to be announced.
