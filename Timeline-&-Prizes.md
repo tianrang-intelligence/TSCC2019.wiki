@@ -17,7 +17,7 @@ The prizes will be announced. Top teams will be invited to share their winning s
 
 ## Prize 
 
-Top 10 teams in the first stage will be awarded:
+Top 10 teams in the Preliminary stage will be awarded:
 
 - Invitation to Yunqi, Hangzhou, China for the final stage.
 
