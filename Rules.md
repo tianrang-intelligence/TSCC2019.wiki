@@ -8,7 +8,7 @@
 
 5. External data is allowed to use for this competition. However, using external data has to satisfy the following criteria: The external data has to be publicly accessible. You have to post in the competition forum before the final stage on how to access the external data and provide sample codes in Python. During the second stage, no new external data can be used.
 
-6. Privately sharing code or data outside of teams is not allowed
+6. Privately sharing code or data outside of teams is not allowed.
 
 7. Teams can submit their prediction results anytime during the completion up to five times a day.
 
