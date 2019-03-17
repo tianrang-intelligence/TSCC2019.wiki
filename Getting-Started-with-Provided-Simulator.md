@@ -1,4 +1,4 @@
-In this section, we describe how to set up the environment with the simulator and how to run the simulator with the given traffic signal plan. 
+In this section, we describe how to set up the environment with the simulator and how to run the simulator ([CityFlow](https://cityflow.readthedocs.io/en/latest/index.html)) with the given traffic signal plan. 
 ### 1 Sample code download
 Download the sample code from [https://github.com/tianrang-intelligence/TSCC2019](https://github.com/tianrang-intelligence/TSCC2019)
 ### 2 Environment setup
