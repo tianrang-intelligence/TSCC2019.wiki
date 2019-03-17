@@ -1,5 +1,5 @@
 Here we provide a sample code to illustrate how to generate a traffic signal plan through interacting with the simulator. 
-The sample code is here: [https://github.com/zxsRambo/competition](https://github.com/zxsRambo/competition)
+The sample code is here: [https://github.com/tianrang-intelligence/TSCC2019](https://github.com/tianrang-intelligence/TSCC2019)
 In the sample code, we implement two baseline methods: Self-organizing traffic light (SOTL) and reinforcement learning. 
 
 You can run SOTL using the following command:
