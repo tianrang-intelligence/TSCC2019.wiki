@@ -4,8 +4,12 @@
 
 [Data Description](https://github.com/tianrang-intelligence/TSCC2019/wiki/Data-Description)
 
-[Submission Guidelines](https://github.com/tianrang-intelligence/TSCC2019/wiki/Submission-Guidelines)
-
 [Getting Started with Provided Simulator](https://github.com/tianrang-intelligence/TSCC2019/wiki/Getting-Started-with-Provided-Simulator)
 
 [Traffic Signal Controller Sample Code](https://github.com/tianrang-intelligence/TSCC2019/wiki/Traffic-Signal-Controller-Sample-Code)
+
+[Submission Guidelines](https://github.com/tianrang-intelligence/TSCC2019/wiki/Submission-Guidelines)
+
+[Rules](https://github.com/tianrang-intelligence/TSCC2019/wiki/Rules)
+
+[Timeline & Prizes](https://github.com/tianrang-intelligence/TSCC2019/wiki/Timeline-&-Prizes)
