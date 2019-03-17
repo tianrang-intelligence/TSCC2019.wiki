@@ -16,7 +16,7 @@ respectively. The road network shares the same structure equipped with four type
 
 What's more, the name of each scenario conveys the location, time and traffic volume of this scenario.
 For instance, "hangzhou_bc_tyc_1h_8_9_2231"
-defines a scenario where the location is "bc_tyc" in Hangzhou 
+defines a scenario where the intersection location index is "bc_tyc" in Hangzhou 
 and the traffic flow starts from 8'clock to 9'clock with 2231 vehicles entering into this scenario within this one hour.
 hour.
 
