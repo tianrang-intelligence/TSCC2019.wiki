@@ -1,13 +1,17 @@
 ## Timeline
 
-### Preparation Stage (2019/03/15 - 2019/03/20)
-Release the traffic data of five intersections. You can start exploring and constructing your control framework using this dataset.
-
 ### Preliminary Stage (2019/03/21 - 2019/04/16)
-Public testing stage. Top 10 teams in this stage will be granted for the next stage. During this time period, you are expected to develop your control framework and submit the phase plan.
+Public testing stage.
+ 
+Release the traffic data of five intersections. Top 10 teams in this stage will be granted for the next stage. During this time period, you are expected to develop your control framework and submit the phase plan.
+
+「Submission」 and 「Leaderboard」 features will be available at March 20th.
+
 
 ### Final preparation stage (2019/04/17 - 2019/04/26)
-Model testing and final preparation stage. The results of this stage will decide the final prizes of the competition. During this time period, you are expected to develop and stabilize your control framework and submit the control model.
+Model testing and final preparation stage. 
+
+The results of this stage will decide the final prizes of the competition. During this time period, you are expected to develop and stabilize your control framework and submit the control model.
 
 
 ### Final Stage (2019/04/27)
