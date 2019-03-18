@@ -1,6 +1,6 @@
 ## Timeline
 
-### Preliminary Stage (2019/03/21 - 2019/04/16)
+### Online Preliminary Stage (2019/03/21 - 2019/04/16)
 Public testing stage.
  
 Release the traffic data of five intersections. Top 10 teams in this stage will be granted for the next stage. During this time period, you are expected to develop your control framework and submit the phase plan.
@@ -14,7 +14,7 @@ Model testing and final preparation stage.
 The results of this stage will decide the final prizes of the competition. During this time period, you are expected to develop and stabilize your control framework and submit the control model.
 
 
-### Final Stage (2019/04/27)
+### Offline Final Stage (2019/04/27)
 The prizes will be announced. Top teams will be invited to share their winning solutions in the workshop at [2050@2019](https://2050.org.cn/en/).
 
  
