@@ -1,4 +1,4 @@
-For each test scenario i, we have a baseline travel time b_i, then the score of the ith scenario is computed as the relative improvement over the baseline results:
+For each test scenario i, we have a baseline travel time b_i, then the score of the ith scenario is computed as the **relative improvement** over the baseline results:
 
 ![](https://images-cdn.shimo.im/W3EE3j5KBDULyr2u__thumbnail)
 
